@@ -1,0 +1,284 @@
+Apps script de Rgistro Dotaciones Informaticas
+
+
+const HOJA_DESTINO_ID = '1uZb5_sSMyULyBfl_LGMfSah40nn7ffE55sWAXe-Nv5g';
+const NOMBRE_HOJA_PRINCIPAL = 'RegistroDotaciones';
+const NOMBRE_HOJA_DETALLES = 'DetallesArticulos';
+
+function doGet(e) {
+  // Handle GET requests with data in URL parameters
+  if (e.parameter.data) {
+    try {
+      const mockEvent = {
+        postData: {
+          type: 'application/json',
+          contents: e.parameter.data
+        }
+      };
+      return doPost(mockEvent);
+    } catch (error) {
+      return ContentService.createTextOutput(JSON.stringify({
+        success: false,
+        message: error.message
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  
+  return HtmlService.createHtmlOutput("API ready for POST requests");
+}
+
+function doPost(e) {
+  const respuesta = { success: false, message: '', data: null };
+  
+  try {
+    // Manejar diferentes formatos de entrada
+    let datosRecibidos;
+    
+    // Verificar si los datos vienen como FormData (desde el frontend modificado)
+    if (e.postData && e.postData.type === 'application/x-www-form-urlencoded') {
+      const params = new URLSearchParams(e.postData.contents);
+      const jsonString = params.get('data'); // Extrae el JSON string del campo 'data'
+      
+      if (!jsonString) {
+        throw new Error("No se encontró el campo 'data' en FormData");
+      }
+      datosRecibidos = JSON.parse(jsonString);
+      
+    } 
+    // Manejo alternativo para pruebas directas con JSON
+    else if (e.postData && e.postData.type === 'application/json') {
+      datosRecibidos = JSON.parse(e.postData.contents);
+    } 
+    else {
+      throw new Error("Formato de datos no reconocido. Se esperaba FormData con campo 'data' o JSON puro");
+    }
+    
+    // Validación básica
+    if (!datosRecibidos.nombres || !datosRecibidos.email || !datosRecibidos.rut) {
+      throw new Error("Campos obligatorios faltantes");
+    }
+
+    const libro = SpreadsheetApp.openById(HOJA_DESTINO_ID);
+    
+    // Configurar hoja principal
+    let hojaPrincipal = libro.getSheetByName(NOMBRE_HOJA_PRINCIPAL);
+if (!hojaPrincipal) {
+  hojaPrincipal = libro.insertSheet(NOMBRE_HOJA_PRINCIPAL);
+  hojaPrincipal.appendRow([
+    'Rut','Fecha', 'Nombres', 'Primer Apellido', 'Segundo Apellido',
+    'Departamento','Cargo','Jefe Directo', 'Email', 'Equipo', 'Software', 'Comentarios',  // ← Quitado "Artículos"
+    'Laptop - Marca', 'Laptop - Modelo', 'Laptop - CPU', 'Laptop - Tipo Almacenamiento', 
+    'Laptop - Capacidad Almacenamiento', 'Laptop - RAM', 'Laptop - SO',
+    'Desktop - Marca', 'Desktop - Modelo', 'Desktop - CPU', 'Desktop - Tipo Almacenamiento', 
+    'Desktop - Capacidad Almacenamiento', 'Desktop - RAM', 'Desktop - SO',
+    'Tablet - Marca', 'Tablet - Modelo', 'Tablet - Version Sistema','Monitor-Marca','Monitor-Modelo',
+  ]);
+}
+    
+    // Preparar datos para laptop, desktop y tablet
+    const laptop = datosRecibidos.detalles?.laptop || {};
+    const desktop = datosRecibidos.detalles?.desktop || {};
+    const tablet = datosRecibidos.detalles?.tablet || {};
+    const monitor = datosRecibidos.detalles?.monitor || {};
+    
+    
+
+    // Insertar datos principales
+    hojaPrincipal.appendRow([
+      datosRecibidos.rut,
+      new Date(),
+      datosRecibidos.nombres,
+      datosRecibidos.apellido1,
+      datosRecibidos.apellido2 || '',
+      datosRecibidos.departamento,
+      datosRecibidos.cargo,
+      datosRecibidos.jefeDirecto,
+      datosRecibidos.email,
+      datosRecibidos.equipo.join(', '),
+      
+      
+      
+      datosRecibidos.software || '',
+      datosRecibidos.comentarios || '',
+      // Detalles Laptop
+      laptop['marca-laptop'] || '',
+      laptop['modelo-laptop'] || '',
+      laptop['cpu-laptop'] || '',
+      laptop['tipo-almacenamiento-laptop'] || '',
+      laptop['capacidad-almacenamiento-laptop'] || '',
+      laptop['ram-laptop'] || '',
+      laptop['so-laptop'] || '',
+      // Detalles Desktop
+      desktop['marca-desktop'] || '',
+      desktop['modelo-desktop'] || '',
+      desktop['cpu-desktop'] || '',
+      desktop['tipo-almacenamiento-desktop'] || '',
+      desktop['capacidad-almacenamiento-desktop'] || '',
+      desktop['ram-desktop'] || '',
+      desktop['so-desktop'] || '',
+      // Detalles Tablet
+      tablet['marca-tablet'] || '',
+      tablet['modelo-tablet'] || '',
+      tablet['version-sistema-tablet'] || '',
+      //Detalles Monitor
+      monitor['marca-monitor'],
+      monitor['modelo-monitor'],
+    ]);
+    
+    // Configurar hoja de detalles para otros artículos
+    let hojaDetalles = libro.getSheetByName(NOMBRE_HOJA_DETALLES);
+    if (!hojaDetalles) {
+      hojaDetalles = libro.insertSheet(NOMBRE_HOJA_DETALLES);
+      hojaDetalles.appendRow([
+        'Rut','Tipo de Articulo','Marca', 'Modelo'
+      ]);
+    }
+    
+    // Lista de artículos para guardar en la segunda hoja
+    if (datosRecibidos.articulos && datosRecibidos.articulos.length > 0) {
+    datosRecibidos.articulos.forEach(articulo => {
+        let marca = '';
+        let modelo = '';
+        
+        // Buscar detalles del artículo si existen
+        if (datosRecibidos.detalles && datosRecibidos.detalles[articulo]) {
+            const detalle = datosRecibidos.detalles[articulo];
+            
+            if (typeof detalle === 'object') {
+                marca = detalle.marca || '';
+                modelo = detalle.modelo || '';
+            } else if (typeof detalle === 'string') {
+                // Intentar extraer marca y modelo de un string
+                const partes = detalle.split(' ');
+                if (partes.length > 1) {
+                    marca = partes[0];
+                    modelo = partes.slice(1).join(' ');
+                } else {
+                    marca = detalle;
+                }
+            }
+        }
+        
+        hojaDetalles.appendRow([
+            datosRecibidos.rut,
+            articulo,
+            marca,
+            modelo
+        ]);
+    });
+}
+    
+    respuesta.success = true;
+    respuesta.message = `Datos guardados correctamente; (ID: ${datosRecibidos.rut})`;
+    
+    
+  } catch (error) {
+    respuesta.message = `Error: ${error.message}`;
+    console.error("Error en doPost:", error);
+    
+    // Registrar error en hoja de errores
+    try {
+      const libro = SpreadsheetApp.openById(HOJA_DESTINO_ID);
+      let hojaErrores = libro.getSheetByName('Errores');
+      
+      if (!hojaErrores) {
+        hojaErrores = libro.insertSheet('Errores');
+        hojaErrores.appendRow(['Fecha', 'Error', 'Datos Recibidos']);
+      }
+      
+      hojaErrores.appendRow([
+        new Date(),
+        error.message,
+        JSON.stringify(e)
+      ]);
+    } catch (logError) {
+      console.error("Error al registrar el error:", logError);
+    }
+  }
+
+  // FORMA CORRECTA: Usar ContentService para respuestas JSON
+  const output = ContentService.createTextOutput(JSON.stringify(respuesta));
+output.setMimeType(ContentService.MimeType.JSON);
+
+Object.defineProperty(output, 'headers', {
+  value: {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  }
+});
+
+return output;
+}
+
+// Función para pruebas
+function probarGuardado() {
+  const datosEjemplo = {
+    nombres: "Juan",
+    apellido1: "Pérez",
+    apellido2: "González",
+    departamento: "TI",
+    cargo: "Ingeniero de Software",
+    jefeDirecto: "Lord Valdomero",
+    rut: "12345678-9",
+    email: "juan.perez@ejemplo.com",
+    equipo: ["laptop", "monitor"],
+    articulos: ["ups", "cargador"],
+    software: "Office 365",
+    comentarios: "Prueba exitosa",
+    detalles: {
+      laptop: {
+        "marca-laptop": "Dell",
+        "modelo-laptop": "XPS 15",
+        "cpu-laptop": "Intel i7-11800H",
+        "tipo-almacenamiento-laptop": "SSD",
+        "capacidad-almacenamiento-laptop": "512",
+        "ram-laptop": "16",
+        "so-laptop": "Windows"
+      },
+      monitor: {
+        "marca-monitor": "Samsung",
+        "modelo-monitor": "S24F350"
+      },
+      ups: "APC Back-UPS 1500",
+      cargador: {
+        marca: "Dell",
+        modelo: "65W"
+      }
+    }
+  };
+  
+  const mockEvent = {
+    postData: {
+      type: 'application/json',
+      contents: JSON.stringify(datosEjemplo)
+    }
+  }; 
+  
+  const resultado = doPost(mockEvent);
+  Logger.log(resultado.getContent());
+}
+
+// Función para verificar la configuración
+function verificarConfiguracion() {
+  try {
+    const libro = SpreadsheetApp.openById(HOJA_DESTINO_ID);
+    const hojas = libro.getSheets().map(sheet => sheet.getName());
+    
+    return {
+      status: "OK",
+      libro: libro.getName(),
+      hojas: hojas,
+      config: {
+        HOJA_DESTINO_ID,
+        NOMBRE_HOJA_PRINCIPAL,
+        NOMBRE_HOJA_DETALLES
+      }
+    };
+  } catch (error) {
+    return {
+      status: "ERROR",
+      message: error.message
+    };
+  }
+}

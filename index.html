@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecciona tu Marca</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .logo {
+            
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: absolute;
+            right: 20px;
+            bottom: 1px;
+            z-index: 100;       
+            
+
+            
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            position: relative;
+            
+            
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .brand-options {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .brand-btn {
+            width: 200px;
+            height: 300px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand-btn:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .brand-btn.qvant {
+            background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%);
+        }
+        
+        .brand-btn.plantae {
+            background: linear-gradient(135deg, #43A047 0%, #2E7D32 100%);
+        }
+        
+        .icon-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .icon-container::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+        
+        .brand-icon {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+            z-index: 2;
+        }
+        
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .brand-desc {
+            font-size: 16px;
+            padding: 0 20px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .brand-btn .arrow {
+            margin-top: 10px;
+            font-size: 24px;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Efectos de ondas de fondo */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50% 50% 0 0;
+            transform: scale(1.5, 1);
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+
+            .logo{
+                width: 60px;
+                height: 60px;
+                right: 10px;    
+                bottom: 10px;
+            }
+            .brand-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .brand-btn {
+                width: 100%;
+                max-width: 320px;
+                height: 280px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .icon-container {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .brand-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Seleccione su Casa de Operaciones</h1>
+            <p>Realice una Seleccion para continuar a la encuesta</p>
+        </div>
+        
+        <div class="brand-options">
+            <a href="Qvant.html" class="brand-btn qvant">
+                <div class="wave"></div>
+                <div class="icon-container">
+                    
+                    <!-- Icono para QVant (reemplaza con tu URL) -->
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.QtW3XoyO819gz5vbaDQ4WAHaIO%3Fr%3D0%26pid%3DApi&f=1&ipt=e51e8357569d4e86b775daa0cfc54ecc54b57e36369955b7c320a2283dcd9b62" class="brand-icon" alt="QVant Icon" >
+                </div>
+                <div class="brand-name">Q-Vant</div>
+                <div class="brand-desc">Next-Generation sustainable saponins for pharmaceuticals</div>
+                <div class="arrow">→</div>
+            </a>
+            
+            <a href="Plantae.html" class="brand-btn plantae">
+                <div class="wave"></div>
+                <div class="icon-container">
+                    <!-- Icono para PlantaeLabs (reemplaza con tu URL) -->
+                    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.i5S2JyvSgPyPl4Q3WIeyzgHaHa%3Fpid%3DApi&f=1&ipt=45466f0f4115ce82cf1f33b5497f1d13aa952627c2dcf34ca2d4c42d21687f1f&ipo=images" class="brand-icon" alt="PlantaeLabs Icon">
+                </div>
+                <div class="brand-name">PlantaeLabs</div>
+                <div class="brand-desc">IN NATURE WE BELIEVE</div>
+                <div class="arrow">→</div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>Complete el formulario con calma y que no se le olvide ningun paso, por favor</p>
+        </div>
+
+
+        <div class="logo">
+            <img src="http://a.top4top.net/p_1990j031.gif" alt="Pikachu gif">
+        </div>  
+    </div>
+
+    <script>
+        // Aquí puedes agregar el código para guardar la selección en localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const brandButtons = document.querySelectorAll('.brand-btn');
+            
+            brandButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const brand = this.classList.contains('qvant') ? 'qvant' : 'plantae';
+                    localStorage.setItem('selectedBrand', brand);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+App Script Registro dotaciones Examinar
+
+
+function doGet(e) {
+  const rut = e.parameter.rut;
+
+  if (!rut) {
+    return ContentService.createTextOutput(
+      JSON.stringify({success: false, message: 'RUT no proporcionado'})
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  try {
+    const spreadsheetId = '1ViWXAI1UE-TlhOpq4hLUK_L9WhbW-DS-7s5rU8c3rjM';
+    const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+    
+    // Obtener datos del trabajador desde la primera hoja
+    const sheetPrincipal = spreadsheet.getSheets()[0];
+    const dataPrincipal = sheetPrincipal.getDataRange().getValues();
+    const headersPrincipal = dataPrincipal[0];
+    
+    // Buscar la fila que coincida con el RUT
+    const rutColumnIndex = headersPrincipal.indexOf('RUT');
+    let trabajadorEncontrado = null;
+    
+    for (let i = 1; i < dataPrincipal.length; i++) {
+      const row = dataPrincipal[i];
+      const rowRut = row[rutColumnIndex];
+      
+      if (rowRut && normalizarRUT(rowRut.toString()) === normalizarRUT(rut)) {
+        trabajadorEncontrado = {};
+        headersPrincipal.forEach((header, index) => {
+          trabajadorEncontrado[header] = row[index];
+        });
+        break;
+      }
+    }
+    
+    if (!trabajadorEncontrado) {
+      return ContentService.createTextOutput(
+        JSON.stringify({success: false, message: 'No se encontró el RUT'})
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+    
+    // Obtener artículos desde la hoja "DetallesArticulos"
+    const sheetArticulos = spreadsheet.getSheetByName('DetallesArticulos');
+    let articulos = [];
+    
+    if (sheetArticulos) {
+      const dataArticulos = sheetArticulos.getDataRange().getValues();
+      const headersArticulos = dataArticulos[0];
+      
+      const rutColIndex = headersArticulos.indexOf('RUT');
+      const tipoColIndex = headersArticulos.indexOf('Tipo de Artículo');
+      const marcaColIndex = headersArticulos.indexOf('Marca');
+      const modeloColIndex = headersArticulos.indexOf('Modelo');
+      
+      for (let i = 1; i < dataArticulos.length; i++) {
+        const row = dataArticulos[i];
+        const rowRut = row[rutColIndex];
+        
+        if (rowRut && normalizarRUT(rowRut.toString()) === normalizarRUT(rut)) {
+          articulos.push({
+            tipo: row[tipoColIndex] || '',
+            marca: row[marcaColIndex] || '',
+            modelo: row[modeloColIndex] || ''
+          });
+        }
+      }
+    }
+    
+    // Combinar datos del trabajador con sus artículos
+    const resultado = {
+      ...trabajadorEncontrado,
+      articulos: articulos
+    };
+    
+    return ContentService.createTextOutput(
+      JSON.stringify({success: true, data: resultado})
+    ).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch (error) {
+    return ContentService.createTextOutput(
+      JSON.stringify({success: false, message: error.toString()})
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function normalizarRUT(rut) {
+  return rut.replace(/[\.\-]/g, '').toUpperCase();
+}

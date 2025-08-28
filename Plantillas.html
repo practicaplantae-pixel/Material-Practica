@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Entrega de Articulos TI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            padding: 20px;
+            color: #333;
+        }   
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            margin-top: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #43A047;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }   
+
+        .fecha {
+            position: absolute;
+            font-size: 5px;
+            color: #555;
+            top: 80px;
+            right: 170px;
+            height: 20px;
+            width: 50px;
+
+        }
+
+        
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: absolute;
+            left: 175px;
+            top: 60px;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            align-self: left;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #0a0a0b;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        
+        
+        .header h2 {
+            font-size: 14px;
+            color: #0f0f10;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+        
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 10px;
+            gap: 15px;
+        }
+        
+        .metadata div {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .legal-text {
+            background-color: #f8f9fa;
+            padding: 1px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            border-left: 4px solid #43A047;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        
+        .search-section {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        input {
+            padding: 12px 15px;
+            border: 1px solid #f9f7f7;
+            border-radius: 5px;
+            flex: 1;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #43A047;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #43A047;    
+        }
+        
+        .worker-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 25px;
+            
+        }
+        
+        .info-group {
+            margin-bottom: 15px;
+            width: 90%;
+        }
+        
+        .info-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c5039;
+            font-size: 12px;
+        }
+        
+        .info-group .value {
+            padding: 1px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            min-height: 20px;
+            border: 1px solid #dddddd;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 1px;
+            text-align: center;
+           
+            word-break: break-word;
+        }
+        
+        th {
+            background-color: #43A047;
+            color: white;
+            font-size: 12px;
+            padding-top: 10px;
+            padding-bottom:  10px;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .signature {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-size: 12px;            
+        }
+        
+        .signature-line {
+            margin-top: 50px;
+            border-top: 1px solid #333;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .btn-print {
+            background: #27ae60;
+        }
+        
+        .btn-download {
+            background: #2980b9;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            display: none;
+        }
+        
+        @media print {
+
+            
+
+            table {
+            
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 80px;
+
+        }
+
+             body {
+                background: white !important;
+                padding: 0px;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0px;
+            }
+
+            .search-section, .action-buttons {
+                display: none;
+            }
+
+            @page {
+                @top-left {content: "";}
+            }
+
+            @page {
+                @top-right {content: "";}
+            }
+
+            @page {
+                @bottom-left {content: "";}
+            }
+
+            @page {
+                @bottom-right {content: "";}
+            }
+
+            
+           
+
+            
+        
+
+            .worker-info {
+                margin-top: 20px !important;
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important; /* 3 columnas por fila */
+                gap: 10px !important;
+                margin-bottom: 25px !important;
+                page-break-inside: avoid !important;
+                width: 100% !important;
+            }
+
+            .logo {
+                position: absolute !important;
+                display: block !important;
+                left: 30px !important;
+                top: 1px !important;
+                width: 70px !important;
+                height: 70px !important;
+                background-repeat: no-repeat !important;
+            }
+            
+            
+
+            .fecha {
+                position: absolute !important;
+                top: 40px !important;
+                right: 30px !important;
+                font-size: 12px !important;
+                width: auto !important;
+                text-align: right !important;
+                margin-bottom: 0 !important;
+            }
+            
+            .fecha input[type="date"] {
+                font-size: 12px !important;
+                padding: 2px 8px !important;
+                width: 110px !important;
+                height: 22px !important;
+                display: inline-block !important;
+            }
+            
+            body {
+                margin-top: 20px;
+                background: white;
+                padding: 0;
+            }
+            
+            
+            
+            .search-section, .action-buttons {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .worker-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+
+</head>
+<body>
+
+    <div class="logo">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%2Fid%2FOIP.i5S2JyvSgPyPl4Q3WIeyzgHaHa%3Fpid%3DApi&f=1&ipt=45466f0f4115ce82cf1f33b5497f1d13aa952627c2dcf34ca2d4c42d21687f1f&ipo=images" 
+                alt="Plantae Labs Logo" 
+                
+                onerror="this.src='https://via.placeholder.com/100/4CAF50/white?text=PL'">
+    </div>
+    
+    <div class="container">
+        <div class="header">
+
+            <div class="fecha">
+                <input type="date" name="fecha" id="fecha">
+            </div>
+
+            
+            <h1></h1>
+            <h2>Registro de Entrega de Equipos Tecnologicos</h2> 
+
+            
+            
+
+        </div>
+        
+        <div class="legal-text">
+            "De acuerdo a lo estipulado en el Código del Trabajo, 
+            artículo 152 quáter L, incorporado por la Ley N.° 21.220, 
+            el empleador deberá proporcionar a sus trabajadores los equipos, herramientas
+            y materiales necesarios para el desarrollo de sus funciones,
+            incluidos los implementos tecnológicos requeridos para el trabajo o teletrabajo,
+            tales como computadores, periféricos, mobiliario ergonómico u otros, 
+            no pudiendo en caso alguno cobrarles su valor, ni derivarles los costos de operación,
+            mantención o reparación".
+        </div>
+        
+        <div class="search-section">
+            <h3>Buscar trabajador por RUT</h3>
+            <div class="search-box">
+                <input type="text" id="rutInput" placeholder="Ingrese RUT (ej: 12345678-9)">
+                <button onclick="buscarTrabajador()">Buscar</button>
+            </div>
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Buscando información del trabajador...</p>
+        </div>
+        
+        <div id="workerData">
+            <div class="worker-info">
+                <div class="info-group">
+                    <label>NOMBRE TRABAJADOR:</label>
+                    <div class="value" id="nombreTrabajador">-</div>
+                </div>
+                <div class="info-group">
+                    <label>CARGO:</label>
+                    <div class="value" id="cargoTrabajador">-</div>
+                </div>
+                <div class="info-group">
+                    <label>JEFE DIRECTO:</label>
+                    <div class="value" id="jefeDirectoTrabajador">-</div>
+                </div>
+                <div class="info-group">
+                    <label>DEPARTAMENTO/ÁREA:</label>
+                    <div class="value" id="departamentoTrabajador">-</div>
+                </div>
+                <div class="info-group">
+                    <label>RUT:</label>
+                    <div class="value" id="rutTrabajador">-</div>
+                </div>
+               
+                <div class="info-group">
+                    <label>EMAIL:</label>
+                    <div class="value" id="emailTrabajador">-</div>
+                </div>
+            </div>
+
+
+            <div class = "break-page">
+            
+                <table>
+                    <colgroup>
+                        <col style="width: 20%;">
+                        <col style="width: 12%;">   
+                        <col style="width: 12%;">
+                        <col style="width: 14%;">
+                        <col style="width: 14%;">
+                        <col style="width: 10%;">
+                        <col style="width: 13%;">
+                        
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>ELEMENTO ENTREGADO</th>
+                            <th>MODELO </th>
+                            <th>MARCA</th>
+                            <th>FECHA DE RECEPCIÓN</th>
+                            <th>FECHA DE DEVOLUCIÓN</th>
+                            <th>RECIBÍ CONFORME</th>
+                            <th>OBSERVACIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eppTable">
+                        <!-- Los datos de EPP se insertarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+
+                <table>
+                    <colgroup>
+                        <col style="width: 50%;">
+                        <col style="width: 50%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Comentarios</th>
+                            <th>Software extra </th> 
+                        </tr>
+                    </thead>
+                    <tbody id="commentTable">
+                        <!-- Los datos de EPP se insertarán aquí dinámicamente -->
+                    </tbody>
+
+                </table>
+            </div>
+            <div class="legal-text">
+                El trabajador se compromete a mantener los elementos de protección personal en buen estado y declara haberlos recibido en forma gratuita.
+            </div>
+            
+            <div class="signature">
+                <p>FIRMA DEL TRABAJADOR</p>
+                <div class="signature-line"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-print" onclick="window.print()">Imprimir Registro</button>
+                <button class="btn-download" onclick="descargarPDF()">Descargar como PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // URL de tu Google Apps Script (REEMPLAZA ESTO CON TU URL)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKax5P4BQMwZ5Ym6j13H1j_zDHC-obzoNByxwoD5Wk0K869cjmdnIXpL9wfkjiwy1haw/exec';
+        
+        
+        function mostrarError(mensaje) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = mensaje;
+            errorDiv.style.display = 'block';
+            
+            // Ocultar el error después de 5 segundos
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        async function buscarTrabajador() {
+            const rut = document.getElementById('rutInput').value.trim();
+            
+            if (!rut) {
+                mostrarError('Por favor, ingrese un RUT');
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('workerData').style.opacity = '0.3';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            try {
+                // Hacer solicitud a Google Apps Script
+                const response = await fetch(`${SCRIPT_URL}?rut=${encodeURIComponent(rut)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarDatosTrabajador(data.data);
+                } else {
+                    mostrarError(data.message || 'No se encontró ningún trabajador con el RUT ingresado');
+                    resetearFormulario();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarError('Error al conectar con la base de datos. Intente nuevamente.');
+                resetearFormulario();
+                } finally {
+                // Ocultar loading
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('workerData').style.opacity = '1';
+                }
+        
+        }
+        function normalizarRUT(rut) {
+            return rut.replace(/[\.\-]/g, '').toUpperCase();
+        }
+        
+        function mostrarDatosTrabajador(trabajador) {
+        // Mostrar información básica
+        document.getElementById('nombreTrabajador').textContent = 
+            (trabajador.Nombres || '') + ' ' + 
+            (trabajador['Primer Apellido'] || '') + ' ' + 
+            (trabajador['Segundo Apellido'] || '') || '-';
+        
+        document.getElementById('cargoTrabajador').textContent = trabajador.Cargo || '-';
+        document.getElementById('jefeDirectoTrabajador').textContent = trabajador['Jefe Directo'] || '-';
+        document.getElementById('departamentoTrabajador').textContent = trabajador.Departamento || '-';
+        document.getElementById('rutTrabajador').textContent = trabajador.RUT || '-';
+    
+        document.getElementById('emailTrabajador').textContent = trabajador.Email || '-';
+        
+        // Generar tabla de artículos
+        const tablaEpp = document.getElementById('eppTable');
+        tablaEpp.innerHTML = '';
+
+        const tablaComment = document.getElementById('commentTable');
+        tablaComment.innerHTML = '';
+        
+        //CREADA MAS RECIENTEMENTE
+        if (trabajador.Comentarios || trabajador.Software) {
+            const filaComment = document.createElement('tr');
+            filaComment.innerHTML = `
+                <td>${trabajador.Comentarios || ''}</td>
+                <td>${trabajador.Software || ''}</td>
+            `;
+            tablaComment.appendChild(filaComment);
+        } else {
+            const filaComment = document.createElement('tr');
+            filaComment.innerHTML = `
+                <td colspan="2">-</td>
+            `;
+            tablaComment.appendChild(filaComment);
+        }
+        
+        // Mostrar artículos desde la pestaña DetallesArticulos
+        if (trabajador.articulos && trabajador.articulos.length > 0) {
+            trabajador.articulos.forEach(item => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${item.tipo || ''}</td>
+                    <td>${item.modelo || ''}</td>
+                    <td>${item.marca || ''}</td>
+                    <td>${formatearFecha(trabajador.Fecha) || ''}</td>
+                    <td></td>
+                    <td>Sí</td>
+                    <td></td>
+                `;
+                tablaEpp.appendChild(fila);
+            });
+        }
+        
+        // También mostrar equipos de la hoja principal si existen
+        if (trabajador.Equipo) {
+    // Convertir el string de equipos en un array
+    const equipos = trabajador.Equipo.split(', ').map(item => item.trim());
+    
+    // Crear una fila por cada equipo
+    equipos.forEach(equipo => {
+        const filaEquipo = document.createElement('tr');
+        
+        // Determinar los valores específicos según el tipo de equipo
+        let modelo = '';
+        let marca = '';
+        
+        if (equipo.toLowerCase().includes('laptop')) {
+            modelo = trabajador['Laptop - Modelo'] || '';
+            marca = trabajador['Laptop - Marca'] || '';
+        } else if (equipo.toLowerCase().includes('desktop')) {
+            modelo = trabajador['Desktop - Modelo'] || '';
+            marca = trabajador['Desktop - Marca'] || '';
+        } else if (equipo.toLowerCase().includes('tablet')) {
+            modelo = trabajador['Tablet - Modelo'] || '';
+            marca = trabajador['Tablet - Marca'] || '';
+        }else if (equipo.toLowerCase().includes('monitor')) {
+            modelo = trabajador['Monitor - Modelo'] || '';
+            marca = trabajador['Monitor - Marca'] || '';
+        }
+        
+        filaEquipo.innerHTML = `
+            <td>${equipo}</td>
+            <td>${modelo}</td>
+            <td>${marca}</td>
+            <td>${formatearFecha(trabajador.Fecha) || ''}</td>
+            <td></td>
+            <td>Sí</td>
+            <td></td>
+        `;
+        tablaEpp.appendChild(filaEquipo);
+    });
+}
+        
+        
+            }            
+
+            
+            function resetearFormulario() {
+                document.getElementById('nombreTrabajador').textContent = '-';
+                document.getElementById('cargoTrabajador').textContent = '-';
+                document.getElementById('jefeDirectoTrabajador').textContent = '-';
+                document.getElementById('departamentoTrabajador').textContent = '-';
+                document.getElementById('rutTrabajador').textContent = '-';
+                
+                document.getElementById('emailTrabajador').textContent = '-';
+                document.getElementById('telefonoTrabajador').textContent = '-';
+                document.getElementById('eppTable').innerHTML = '';
+                
+                // Agregar 10 filas vacías como en el PDF
+                const tablaEpp = document.getElementById('eppTable');
+                for (let i = 0; i < 10; i++) {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td></td>
+                        
+                    `;
+                    tablaEpp.appendChild(fila);
+                }
+            }
+            
+            function formatearFecha(fechaStr) {
+                if (!fechaStr) return '';
+                try {
+                    const fecha = new Date(fechaStr);
+                    return isNaN(fecha.getTime()) ? fechaStr : fecha.toLocaleDateString('es-ES');
+                } catch (e) {
+                    return fechaStr;
+                }
+            }
+            
+            function descargarPDF() {
+                alert('Para descargar como PDF, use la función de impresión de su navegador y elija "Guardar como PDF"');
+            }
+            
+            // Inicializar la tabla con filas vacías al cargar la página
+            document.addEventListener('DOMContentLoaded', function() {
+                const hoy = new Date();
+                const yyyy = hoy.getFullYear();
+                const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+                const dd = String(hoy.getDate()).padStart(2, '0');
+                document.getElementById('fecha').value = `${yyyy}-${mm}-${dd}`;
+                resetearFormulario();
+                
+                // Permitir buscar con Enter
+                document.getElementById('rutInput').addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        buscarTrabajador();
+                    }
+                });
+            });
+
+        
+    </script>
+    
+</body>
+</html>
